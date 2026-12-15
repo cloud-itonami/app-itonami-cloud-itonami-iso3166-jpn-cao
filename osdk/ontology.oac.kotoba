@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-cao
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.caocrossministerialcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-cao")
+  (:iri-base "https://itonami.cloud/ns/cao-cross-ministerial-compliance#")
+
+  (class :cao-cross-ministerial-compliance/CrossMinisterialProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:cao-cross-ministerial-compliance/DomainGovernedArtifact])
+    (:primary-key :cao-cross-ministerial-compliance/entityId)
+    (:required [:cao-cross-ministerial-compliance/entityId :cao-cross-ministerial-compliance/programCode :cao-cross-ministerial-compliance/programNameJa :cao-cross-ministerial-compliance/programNameEn :cao-cross-ministerial-compliance/administeringMinistries :cao-cross-ministerial-compliance/fiscalYear :cao-cross-ministerial-compliance/isActive])
+    (:invariant "A CrossMinisterialProgram must have administeringMinistries containing at least two distinct ministry codes.")
+    (:meaning "Enforces that only programs spanning multiple ministries can be classified as cross-ministerial."))
+
+  (class :cao-cross-ministerial-compliance/EligibilityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:cao-cross-ministerial-compliance/DomainGovernedArtifact])
+    (:primary-key :cao-cross-ministerial-compliance/entityId)
+    (:required [:cao-cross-ministerial-compliance/entityId :cao-cross-ministerial-compliance/screeningId :cao-cross-ministerial-compliance/screeningDate :cao-cross-ministerial-compliance/screeningResult :cao-cross-ministerial-compliance/criteriaMetCount :cao-cross-ministerial-compliance/criteriaTotalCount :cao-cross-ministerial-compliance/isConditional])
+    (:invariant "An EligibilityScreening with a non-null screeningResult must not have its screeningResult or criteriaMetCount modified.")
+    (:meaning "Guarantees that once an eligibility screening is completed, its result cannot be altered."))
+
+  (class :cao-cross-ministerial-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:cao-cross-ministerial-compliance/DomainGovernedArtifact])
+    (:primary-key :cao-cross-ministerial-compliance/entityId)
+    (:required [:cao-cross-ministerial-compliance/entityId :cao-cross-ministerial-compliance/corporateNumber :cao-cross-ministerial-compliance/entityNameJa :cao-cross-ministerial-compliance/entityNameEn :cao-cross-ministerial-compliance/incorporationDate :cao-cross-ministerial-compliance/prefectureCode :cao-cross-ministerial-compliance/isIncorporated])
+    (:invariant "An AuditLedgerEntry with isImmutable=true must never be deleted or have its entryTimestamp changed.")
+    (:meaning "Ensures the audit ledger is append-only and tamper-evident for public-spend transparency."))
+
+  (class :cao-cross-ministerial-compliance/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:cao-cross-ministerial-compliance/DomainGovernedArtifact])
+    (:primary-key :cao-cross-ministerial-compliance/entityId)
+    (:required [:cao-cross-ministerial-compliance/entityId :cao-cross-ministerial-compliance/governorId :cao-cross-ministerial-compliance/governorName :cao-cross-ministerial-compliance/governanceScope :cao-cross-ministerial-compliance/appointmentDate :cao-cross-ministerial-compliance/isActive :cao-cross-ministerial-compliance/auditLedgerVersion])
+    (:invariant "A ComplianceGovernor's governanceScope must reference ministry codes that appear in the administeringMinistries of at least one linked Cross")
+    (:meaning "Validates that a compliance governor's governance scope aligns with the programs they oversee."))
+
+  (class :cao-cross-ministerial-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cao-cross-ministerial-compliance/DomainGovernedArtifact])
+    (:primary-key :cao-cross-ministerial-compliance/entityId)
+    (:required [:cao-cross-ministerial-compliance/entityId :cao-cross-ministerial-compliance/ledgerEntryId :cao-cross-ministerial-compliance/entryTimestamp :cao-cross-ministerial-compliance/actionType :cao-cross-ministerial-compliance/governorId :cao-cross-ministerial-compliance/isImmutable :cao-cross-ministerial-compliance/relatedProgramCode])
+    (:invariant "An OperatorEntity with isIncorporated=false must not have any associated EligibilityScreening records.")
+    (:meaning "Ensures only already-incorporated entities can proceed to eligibility screening."))
+
+  (class :cao-cross-ministerial-compliance/MinistryJurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:cao-cross-ministerial-compliance/DomainGovernedArtifact])
+    (:primary-key :cao-cross-ministerial-compliance/entityId)
+    (:required [:cao-cross-ministerial-compliance/entityId :cao-cross-ministerial-compliance/ministryCode :cao-cross-ministerial-compliance/ministryNameJa :cao-cross-ministerial-compliance/ministryNameEn :cao-cross-ministerial-compliance/jurisdictionScope :cao-cross-ministerial-compliance/programCount :cao-cross-ministerial-compliance/lastScopeUpdate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record defining a Japanese ministry's jurisdictional scope and its participation in cross-ministerial programs coordinated by the Cabinet Office."))
+
+  (relation :cao-cross-ministerial-compliance/programHasScreening
+    (:from :cao-cross-ministerial-compliance/CrossMinisterialProgram)
+    (:to :cao-cross-ministerial-compliance/EligibilityScreening)
+    (:foreign-key :cao-cross-ministerial-compliance/entityId))
+
+  (relation :cao-cross-ministerial-compliance/operatorSubmitsScreening
+    (:from :cao-cross-ministerial-compliance/OperatorEntity)
+    (:to :cao-cross-ministerial-compliance/EligibilityScreening)
+    (:foreign-key :cao-cross-ministerial-compliance/entityId))
+
+  (relation :cao-cross-ministerial-compliance/governorOverseesScreening
+    (:from :cao-cross-ministerial-compliance/ComplianceGovernor)
+    (:to :cao-cross-ministerial-compliance/EligibilityScreening)
+    (:foreign-key :cao-cross-ministerial-compliance/entityId))
+
+  (relation :cao-cross-ministerial-compliance/screeningGeneratesLedgerEntry
+    (:from :cao-cross-ministerial-compliance/EligibilityScreening)
+    (:to :cao-cross-ministerial-compliance/AuditLedgerEntry)
+    (:foreign-key :cao-cross-ministerial-compliance/entityId))
+
+  (relation :cao-cross-ministerial-compliance/ministryParticipatesInProgram
+    (:from :cao-cross-ministerial-compliance/MinistryJurisdiction)
+    (:to :cao-cross-ministerial-compliance/CrossMinisterialProgram)
+    (:foreign-key :cao-cross-ministerial-compliance/entityId))
+
+  (action :cao-cross-ministerial-compliance/initiate-eligibility-screening
+    (:target :cao-cross-ministerial-compliance/EligibilityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new eligibility screening record for an operator entity against a specific cross-ministerial program."))
+
+  (action :cao-cross-ministerial-compliance/record-audit-ledger-entry
+    (:target :cao-cross-ministerial-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit entry to the compliance ledger capturing a governance decision or screening outcome."))
+
+  (action :cao-cross-ministerial-compliance/update-ministry-jurisdiction-scope
+    (:target :cao-cross-ministerial-compliance/MinistryJurisdiction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revise the jurisdictional scope description and program participation count for a ministry."))
+
+  (action :cao-cross-ministerial-compliance/activate-compliance-governor
+    (:target :cao-cross-ministerial-compliance/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set a compliance governor to active status and initialize their audit ledger version."))
+
+  (action :cao-cross-ministerial-compliance/register-operator-entity
+    (:target :cao-cross-ministerial-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new incorporated operator entity for cross-ministerial program eligibility assessment."))
+
+)
