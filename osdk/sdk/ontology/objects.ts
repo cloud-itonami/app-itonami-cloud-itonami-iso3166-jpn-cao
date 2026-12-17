@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ComplianceGovernor } from './objects/ComplianceGovernor.js';
-export { CrossMinisterialProgram } from './objects/CrossMinisterialProgram.js';
-export { EligibilityScreening } from './objects/EligibilityScreening.js';
-export { MinistryJurisdiction } from './objects/MinistryJurisdiction.js';
-export { OperatorEntity } from './objects/OperatorEntity.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166JpnCaoConceptNode } from './objects/Iso3166JpnCaoConceptNode.js';
+export { Iso3166JpnCaoCrosswalkEdge } from './objects/Iso3166JpnCaoCrosswalkEdge.js';
+export { Iso3166JpnCaoReceipt } from './objects/Iso3166JpnCaoReceipt.js';
+export { Iso3166JpnCaoSchemeEntry } from './objects/Iso3166JpnCaoSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

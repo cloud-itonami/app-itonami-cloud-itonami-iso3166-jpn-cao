@@ -8,38 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateEligibilityScreening {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    criteriaMetCount: {
-      displayName: 'CriteriaMetCount';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    criteriaTotalCount: {
-      displayName: 'CriteriaTotalCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,26 +53,32 @@ export namespace initiateEligibilityScreening {
       nullable: false;
       type: 'string';
     };
-    isConditional: {
-      displayName: 'IsConditional';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    screeningDate: {
-      displayName: 'ScreeningDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    screeningId: {
-      displayName: 'ScreeningId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    screeningResult: {
-      displayName: 'ScreeningResult';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace initiateEligibilityScreening {
   };
 
   /**
-   * Create a new eligibility screening record for an operator entity against a specific cross-ministerial program.
+   * Record a verified crosswalk edge from ISO3166-JPN-CAO.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly criteriaMetCount?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly criteriaTotalCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConditional?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly screeningDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly screeningId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly screeningResult: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace initiateEligibilityScreening {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new eligibility screening record for an operator entity against a specific cross-ministerial program.
+     * Record a verified crosswalk edge from ISO3166-JPN-CAO.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateEligibilityScreening.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateEligibilityScreening.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create a new eligibility screening record for an operator entity against a specific cross-ministerial program.
+ * Record a verified crosswalk edge from ISO3166-JPN-CAO.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [criteriaMetCount]
- * @param {ActionParam.PrimitiveType<"integer">} [criteriaTotalCount]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isConditional]
- * @param {ActionParam.PrimitiveType<"timestamp">} screeningDate
- * @param {ActionParam.PrimitiveType<"string">} screeningId
- * @param {ActionParam.PrimitiveType<"string">} screeningResult
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiateEligibilityScreening extends ActionDefinition<initiateEligibilityScreening.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateEligibilityScreening';
-    description: 'Create a new eligibility screening record for an operator entity against a specific cross-ministerial program.';
-    displayName: 'Initiate Eligibility Screening';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-JPN-CAO.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      EligibilityScreening: {
+      Iso3166JpnCaoCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateEligibilityScreening.ParamsDefinition;
-    rid: 'ri.action.initiate-eligibility-screening';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-eligibility-screening';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: initiateEligibilityScreening.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'initiateEligibilityScreening';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'initiate-eligibility-screening';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateEligibilityScreening: initiateEligibilityScreening = {
-  apiName: 'initiateEligibilityScreening',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'initiate-eligibility-screening',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
