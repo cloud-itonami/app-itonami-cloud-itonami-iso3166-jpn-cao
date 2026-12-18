@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateMinistryJurisdictionScope {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +40,6 @@ export namespace updateMinistryJurisdictionScope {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,41 +53,35 @@ export namespace updateMinistryJurisdictionScope {
       nullable: false;
       type: 'string';
     };
-    jurisdictionScope: {
-      displayName: 'JurisdictionScope';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    lastScopeUpdate: {
-      displayName: 'LastScopeUpdate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    ministryCode: {
-      displayName: 'MinistryCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    ministryNameEn: {
-      displayName: 'MinistryNameEn';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ministryNameJa: {
-      displayName: 'MinistryNameJa';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    programCount: {
-      displayName: 'ProgramCount';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace updateMinistryJurisdictionScope {
   };
 
   /**
-   * Revise the jurisdictional scope description and program participation count for a ministry.
+   * Confirm ISO3166-JPN-CAO scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionScope?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastScopeUpdate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ministryCode: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ministryNameEn: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly ministryNameJa: ActionParam.PrimitiveType<'string'>;
-
-    readonly programCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace updateMinistryJurisdictionScope {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revise the jurisdictional scope description and program participation count for a ministry.
+     * Confirm ISO3166-JPN-CAO scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateMinistryJurisdictionScope.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateMinistryJurisdictionScope.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Revise the jurisdictional scope description and program participation count for a ministry.
+ * Confirm ISO3166-JPN-CAO scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionScope]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastScopeUpdate]
- * @param {ActionParam.PrimitiveType<"string">} ministryCode
- * @param {ActionParam.PrimitiveType<"string">} ministryNameEn
- * @param {ActionParam.PrimitiveType<"string">} ministryNameJa
- * @param {ActionParam.PrimitiveType<"integer">} [programCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateMinistryJurisdictionScope extends ActionDefinition<updateMinistryJurisdictionScope.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateMinistryJurisdictionScope';
-    description: 'Revise the jurisdictional scope description and program participation count for a ministry.';
-    displayName: 'Update Ministry Jurisdiction Scope';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISO3166-JPN-CAO scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      MinistryJurisdiction: {
+      Iso3166JpnCaoSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateMinistryJurisdictionScope.ParamsDefinition;
-    rid: 'ri.action.update-ministry-jurisdiction-scope';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-ministry-jurisdiction-scope';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: updateMinistryJurisdictionScope.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'updateMinistryJurisdictionScope';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'update-ministry-jurisdiction-scope';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateMinistryJurisdictionScope: updateMinistryJurisdictionScope = {
-  apiName: 'updateMinistryJurisdictionScope',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'update-ministry-jurisdiction-scope',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
